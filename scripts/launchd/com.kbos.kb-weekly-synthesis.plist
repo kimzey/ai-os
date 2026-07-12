@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Weekly synthesis — claude -p writes one connection note to kb/inbox/ -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.kbos.kb-weekly-synthesis</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>__KB_ROOT__/scripts/cron/run_headless.sh</string>
+    <string>__KB_ROOT__/scripts/cron/prompts/weekly_synthesis.md</string>
+    <string>weekly-synthesis</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>KB_ROOT</key>
+    <string>__KB_ROOT__</string>
+    <key>PATH</key>
+    <string>__HOME__/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+  </dict>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Weekday</key><integer>0</integer>
+    <key>Hour</key><integer>18</integer>
+    <key>Minute</key><integer>0</integer>
+  </dict>
+  <key>StandardOutPath</key>
+  <string>__KB_ROOT__/kb/sessions/.launchd-weekly-synthesis.log</string>
+  <key>StandardErrorPath</key>
+  <string>__KB_ROOT__/kb/sessions/.launchd-weekly-synthesis.err</string>
+</dict>
+</plist>

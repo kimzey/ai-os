@@ -1,0 +1,88 @@
+# =====================================================================
+# claude-kb-os — .gitignore for git@github.com:YOURNAME/claude-kb-os.git
+# Goal: SYNC the durable brain across machines; keep ONLY genuine secrets,
+# ephemeral markers, caches, and (employer-internal) raw logs local.
+# Reviewed 2026-05-29.
+# =====================================================================
+
+# Build artifacts
+build/
+dist/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.venv/
+venv/
+env/
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+
+# Editors / IDE
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+._*
+Thumbs.db
+
+# === Secrets / credentials — NEVER commit ===
+.env
+.env.*
+!.env.example
+*.token
+*.pem
+*.key
+*secret*
+*credential*
+cookies.json
+storage_state.json
+*storage_state*
+# ...but the secret-scanning tooling itself (names contain "secret") MUST be tracked:
+!.gitleaks.toml
+!/.github/workflows/secret-scan.yml
+# Local Claude Code overrides + any local NotebookLM/Chromium auth
+.claude/settings.local.json
+.claude/.credentials*
+.claude/auth*
+chromium-profile/
+
+# Logs
+*.log
+logs/
+
+# Backups / snapshots (the `backup` skill writes encrypted tarballs)
+backups/
+*.tar.gz
+*.tar.gz.gpg
+
+# === KB: ephemeral / sensitive — keep LOCAL ===
+# Distilled markers are regenerated every SessionEnd — pure per-machine churn.
+kb/state/.distilled/
+# Raw daily logs hold work-internal data (payment_id, k8s hosts, jwt,
+# internal registry/gitlab URLs). Sensitive even in a private repo — keep local.
+# Their durable signal is promoted into kb/state/, kb/decisions/, kb/learnings/ (which DO sync).
+kb/sessions/
+# Inbox is raw unreviewed capture (may hold pasted secrets/PII). /process-inbox
+# promotes keepers into the synced durable dirs.
+kb/inbox/
+# Archive = deprecated/dead content (7.5M: old web app, imported Obsidian vault).
+# Contains work-internal notes; bloats the synced repo for no benefit. Keep local
+# (recoverable on the origin machine); copy by hand if ever needed elsewhere.
+kb/archive/
+
+# === Everything else under kb/ SYNCS (the durable brain) ===
+# profile · decisions · goals · learnings · research · concepts · recipes · people ·
+# glossary · tasks · reading · notebooks (index+summaries) · state/ (now, last-session,
+# projects/, README) · MAPS/ · INDEX.md  — all tracked & pushed.

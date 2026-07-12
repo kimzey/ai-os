@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Watch-a-topic — standing research queries, deltas to kb/inbox/ -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.kbos.kb-watch-topics</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>__KB_ROOT__/scripts/cron/watch_topics.sh</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>KB_ROOT</key>
+    <string>__KB_ROOT__</string>
+    <key>PATH</key>
+    <string>__HOME__/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+  </dict>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Weekday</key><integer>6</integer>
+    <key>Hour</key><integer>10</integer>
+    <key>Minute</key><integer>0</integer>
+  </dict>
+  <key>StandardOutPath</key>
+  <string>__KB_ROOT__/kb/sessions/.launchd-watch-topics.log</string>
+  <key>StandardErrorPath</key>
+  <string>__KB_ROOT__/kb/sessions/.launchd-watch-topics.err</string>
+</dict>
+</plist>

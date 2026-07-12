@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Nightly KB lint — deterministic health report into kb/inbox/health-report.md -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.kbos.kb-nightly-lint</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>-c</string>
+    <string>exec python3 __KB_ROOT__/scripts/cron/nightly_lint.py</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>KB_ROOT</key>
+    <string>__KB_ROOT__</string>
+    <key>PATH</key>
+    <string>__HOME__/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+  </dict>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key><integer>23</integer>
+    <key>Minute</key><integer>45</integer>
+  </dict>
+  <key>StandardOutPath</key>
+  <string>__KB_ROOT__/kb/sessions/.launchd-nightly-lint.log</string>
+  <key>StandardErrorPath</key>
+  <string>__KB_ROOT__/kb/sessions/.launchd-nightly-lint.err</string>
+</dict>
+</plist>

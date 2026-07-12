@@ -1,0 +1,15 @@
+# gitleaks config for claude-kb-os — extends the built-in ruleset and allowlists
+# known-safe placeholders/examples that appear in a personal KB (docs, notes),
+# so the scan fails ONLY on real leaked credentials.
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Known-safe examples/placeholders (not real secrets)"
+regexes = [
+  '''AKIAIOSFODNN7EXAMPLE''',                                  # canonical AWS docs example key
+  '''(?i)sk-(x{4,}|placeholder|your[-_]?key|\.\.\.)''',        # OpenAI-style doc placeholders
+  '''(?i)(example|dummy|sample|placeholder|your)[-_]?(api[-_]?)?(key|token|secret)''',
+  '''00-f067aa0ba902b7''',                                     # W3C trace-context spec example value
+]

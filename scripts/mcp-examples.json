@@ -1,0 +1,38 @@
+{
+  "//": "MCP server config examples for claude-kb-os. These are NOT auto-installed.",
+  "//1": "Copy desired entries into ~/.claude/settings.json under `mcpServers`, then claude restart.",
+  "//2": "Reference: https://modelcontextprotocol.io/quickstart/user",
+  "mcpServers": {
+    "filesystem": {
+      "//": "Lets Claude read/write outside cwd safely. Useful for cross-project work.",
+      "command": "npx",
+      "args": [
+        "-y", "@modelcontextprotocol/server-filesystem",
+        "/Users/you/Desktop/project"
+      ]
+    },
+    "fetch": {
+      "//": "Generic web fetch with MCP — used by /research when WebFetch isn't enough.",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-fetch"]
+    },
+    "github": {
+      "//": "Lets Claude read/write GitHub issues/PRs natively. Needs GH_TOKEN.",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "ghp_..."
+      }
+    },
+    "memory": {
+      "//": "Optional in-memory graph store for runtime facts. your KB does this already in markdown, so this is redundant unless he wants a programmatic graph.",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-memory"]
+    },
+    "postgres": {
+      "//": "If the user wants to query a Postgres instance from Claude. Read-only is safer.",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-postgres", "postgresql://localhost/db"]
+    }
+  }
+}
