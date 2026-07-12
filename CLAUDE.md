@@ -53,6 +53,12 @@ The SessionStart hook already **pushed a resume brief** (focus · active project
 
 When unsure: ask once, then commit. Never ladder clarifying questions.
 
+### Flows (how the commands chain — most work travels one of these)
+- **Work loop (daily):** resume brief → `/continue <project>` → work (dev agents) → `/wrap`. Decisions/lessons made along the way peel off to `/decide` (gate: hard-to-reverse AND surprising AND real trade-off) and `kb/learnings/`.
+- **Research loop:** `/recall` (anything prior?) → `/research` (answer) or `/deep-doc` (clean doc) → output feeds back into the work loop; research informs the thinking, it doesn't replace it.
+- **Capture loop (weekly):** stuff arrives → `/note` `/clip` `/ingest` → `kb/inbox/` → `/process-inbox` graduates each item to research / learning / ADR / task — or `kb/archive/out-of-scope.md` (rejected ideas don't get re-litigated).
+- **On-ramps:** profile thin → `/interview` (grilling protocol) · hard bug → `kb/recipes/debugging-loop.md` (feedback-loop first) · new project → `/init-project`.
+
 ## Commands (25)
 | Group | Commands |
 |---|---|

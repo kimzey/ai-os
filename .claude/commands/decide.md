@@ -5,6 +5,13 @@ argument-hint: <decision title or question>
 
 The user wants to record a decision: **$ARGUMENTS**
 
+**Gate first — an ADR is worth writing only when ALL three are true:**
+1. **Hard to reverse** — changing your mind later has a real cost
+2. **Surprising without context** — a future reader would ask "why did they do it this way?"
+3. **Real trade-off** — genuine alternatives existed and one was picked for specific reasons
+
+Any of the three missing → not an ADR: reusable lesson → `kb/learnings/`, passing thought → `kb/inbox/`. Tell the user which in one line and route it there instead (unless they insist on an ADR).
+
 1. Slugify the title.
 2. Create `$KB_ROOT/kb/decisions/$(date +%Y-%m-%d)-<slug>.md` with this template:
 ```markdown

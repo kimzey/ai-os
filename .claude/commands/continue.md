@@ -14,7 +14,7 @@ This is the core continuity feature — get the user back into flow with zero re
    - If it's a path or a new project with no state file → offer to create one (copy the shape of an existing `projects/*.md`), then proceed.
    - If ambiguous/not found → list known projects (`ls "$KB_ROOT/kb/state/projects/"`) and ask which.
 
-2. **Load working memory** — read `$KB_ROOT/kb/state/projects/<slug>.md` fully: Goal, **Where I left off**, **Next action**, **Key decisions**, **Recent activity**.
+2. **Load working memory** — read `$KB_ROOT/kb/state/projects/<slug>.md` fully: Goal, **Where I left off**, **Next action**, **Key decisions**, **Recent activity** — plus **Not yet specified** / **Out of scope** if present (big efforts). Never re-open an item listed in Out of scope; if the user brings one up, remind them it was ruled out and why.
 
 3. **Load live repo state** (if the project has a real `path:` that exists):
    ```bash

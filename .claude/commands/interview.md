@@ -5,6 +5,11 @@ argument-hint: <optional focus area: work | tech | personal | preferences>
 
 Start a profile interview session. Focus area: **$ARGUMENTS** (blank = general).
 
-Delegate to the `interviewer` agent. Read the current `$KB_ROOT/kb/profile/*.md` first so you don't re-ask known facts. Ask ONE question at a time, wait for the user's reply, then continue. Cap at ~10 questions.
+Delegate to the `interviewer` agent. Grilling protocol applies:
 
-After the interview, synthesize updates into the right profile files and show diffs before applying.
+- Read `$KB_ROOT/kb/profile/*.md` + `kb/state/now.md` + recent sessions first — **facts get looked up, only decisions get asked**. A known fact becomes a one-word confirmation, not a question.
+- ONE question at a time, **each with a recommended answer** so the user can reply in one word.
+- Dependency order — the previous answer shapes the next question.
+- Cap at ~10 questions.
+
+After the interview: synthesize a recap, confirm shared understanding, then update profile files showing diffs before applying.

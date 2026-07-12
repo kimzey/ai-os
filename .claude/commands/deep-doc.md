@@ -18,7 +18,7 @@ python3 $KB_ROOT/scripts/notebook_cli.py check
 - `auth.ok = true` → NotebookLM path (primary).
 - else → **fallback**: skip to step 5 doing web-only synthesis, and tell the user NotebookLM was unavailable (so the doc isn't silently degraded).
 
-**2. Gather sources (web).** Use WebSearch + WebFetch. Prefer primary sources (official docs, GitHub, RFCs, papers) over blog spam. Pull the substantive content, not just links.
+**2. Gather sources (web).** Use WebSearch + WebFetch. **Primary sources only** — official docs, source code, RFCs, papers, first-party APIs. Follow every claim back to the source that *owns* it (a blog summarizing docs is a lead, not a source). Pull the substantive content, not just links.
 
 **3. Build a source brief + push to NotebookLM.** Write the gathered raw material (with source URLs) to a source file, then add it:
 ```bash
@@ -52,7 +52,7 @@ notebook: <id or "web-only">
 <3–5 lines: the answer / recommendation>
 
 ## Key findings
-<sectioned synthesis of NotebookLM answers + web + KB — distilled, not pasted>
+<sectioned synthesis of NotebookLM answers + web + KB — distilled, not pasted; every substantive claim traces to a source (URL or NotebookLM citation) — uncited claims get `(unverified)` or cut>
 
 ## Comparison / options   (if relevant)
 | Option | Strengths | Weaknesses | Fit |

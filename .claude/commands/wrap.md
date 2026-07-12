@@ -12,10 +12,15 @@ The SessionEnd hook auto-distills *deterministically* (files touched, open threa
 
 2. **Update `$KB_ROOT/kb/state/projects/<slug>.md`:**
    - **Where I left off** → 1–2 lines, concrete (what's done, what state the code/work is in).
-   - **Next action** → the next concrete step (so `/continue` resumes cleanly).
+   - **Next action** → the next concrete step **+ how to resume it** — which command/agent picks it up (`/deep-doc <topic>`, dev-architect, `/research …`) so `/continue` starts working, not re-deciding.
    - **Key decisions** → append any real decision made this session (with the why).
    - **Recent activity** → prepend `- <today> — <what happened>` (keep ≤15 lines).
+   - **Big multi-session effort?** Maintain two extra sections (fog-of-war): **Not yet specified** — in-scope questions too fuzzy to act on yet; graduate an item into *Next action* the moment it gets sharp. **Out of scope** — consciously ruled out (gist + why); never resurfaces unless the goal changes.
    - bump `updated:`.
+
+   **Handoff rules for everything you write here:**
+   - **Reference, don't duplicate.** Artifacts this session produced (ADR, research doc, commits, MR) → cite their path/URL; never restate their content in the state file.
+   - **Redact.** No tokens, keys, or PII in state files.
 
 3. **Update `$KB_ROOT/kb/state/now.md`** → set `focus:` + `**📍 Focus:**` + `**▶ Next action:**` to this project, and move it to the top of *Recently active*.
 
