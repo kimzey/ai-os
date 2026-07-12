@@ -80,7 +80,8 @@ kb/inbox/
 # Archive = deprecated/dead content (7.5M: old web app, imported Obsidian vault).
 # Contains work-internal notes; bloats the synced repo for no benefit. Keep local
 # (recoverable on the origin machine); copy by hand if ever needed elsewhere.
-kb/archive/
+kb/archive/*
+!kb/archive/out-of-scope.md
 
 # === Everything else under kb/ SYNCS (the durable brain) ===
 # profile · decisions · goals · learnings · research · concepts · recipes · people ·
